@@ -1,0 +1,9 @@
+[project]
+name = "PyWeather"
+version = "0.1.0"
+description = "Python weather forecast app"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "pyside6>=6.12.1",
+]
