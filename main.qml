@@ -8,11 +8,43 @@ ApplicationWindow {
     height: 500
     title: "PyWeather"
 
-    Text {
-        anchors.centerIn: parent
-        text: "Hello World"
-        color: "white"
-        font.pixelSize: 24
-    }
+    // makes all label text white
+    palette.windowText: "white"
 
+    Column {
+        padding: 20
+        anchors.centerIn: parent
+        width: 360
+        spacing: 12
+
+
+        Label {
+            text: "Current weather"
+            font.pixelSize: 24
+        }
+
+        Row {
+            spacing: 8
+            width: parent.width
+
+            TextField {
+                id: locationInput
+                width: parent.width - searchButton.width - parent.spacing
+                placeholderText: "Enter a city or town"
+                onAccepted: weather.fetchWeather(text)
+            }
+
+            Button {
+                id: searchButton
+                text: "Search"
+                onClicked: weather.fetchWeather(locationInput.text)
+            }
+        }
+
+        Label {
+            width: parent.width
+            text: weather.message
+            wrapMode: Text.Wrap
+        }
+    }
 }
