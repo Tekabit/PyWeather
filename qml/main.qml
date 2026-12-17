@@ -9,22 +9,27 @@ ApplicationWindow {
     height: 500
     title: "PyWeather"
 
-    // blurred background image
-    Image {
-        id: bg
-        anchors.fill: parent
-        source: "../clouds_and_sky.jpg"
+    // background image
+    background: Image {
+        source: "../images/clouds_and_sky.jpg"
         fillMode: Image.PreserveAspectCrop
-        visible: false
     }
-    MultiEffect {
-        anchors.fill: bg
-        source: bg
-        blurEnabled: true
-        blur: 0.3
-        blurMax: 64
-        autoPaddingEnabled: false
-    }
+    // // blurred background image
+    // Image {
+    //     id: bg
+    //     anchors.fill: parent
+    //     source: "../images/clouds_and_sky.jpg"
+    //     fillMode: Image.PreserveAspectCrop
+    //     visible: false
+    // }
+    // MultiEffect {
+    //     anchors.fill: bg
+    //     source: bg
+    //     blurEnabled: true
+    //     blur: 1
+    //     blurMax: 20
+    //     autoPaddingEnabled: false
+    // }
 
     // makes all label text white
     palette.windowText: "white"
