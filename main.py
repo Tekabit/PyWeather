@@ -228,7 +228,6 @@ class WeatherProvider(QObject):
             self._set_message("7-day forecast data is unavailable for this location.")
             return
 
-        daily_units = data.get("daily_units") or {}
         forecast = []
         try:
             for index, date_text in enumerate(dates):
