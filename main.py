@@ -68,7 +68,7 @@ class WeatherProvider(QObject):
 
     def __init__(self):
         super().__init__()
-        self._message = "Enter a location to get current weather."
+        self._message = "Enter a location."
         self._location_name = ""
         self._temperature = ""
         self._weather_description = ""
