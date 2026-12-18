@@ -5,7 +5,10 @@ ApplicationWindow {
     // windows are hidden by default
     visible: true
     width: 1000
-    height: 700
+    height: 600
+    // minimum window size = tile column size + 16px margin
+    minimumWidth: content.width + 2 * 16
+    minimumHeight: content.height + 2 * 16
     title: "PyWeather"
 
     // background image
@@ -18,6 +21,7 @@ ApplicationWindow {
     palette.windowText: "white"
 
     Column {
+        id: content
         anchors.centerIn: parent
         width: 800
         spacing: 16
@@ -52,24 +56,30 @@ ApplicationWindow {
 
             Tile {
                 id: weatherTile
-                width: (parent.width - parent.spacing) / 2
-                height: 260
+                width: (parent.width - parent.spacing) / 3
+                // Height of weather text plus margin
+                height: weatherInfo.height + 2 * 16
 
                 Column {
+                    id: weatherInfo
                     width: parent.width
-                    spacing: 12
+                    spacing: 16
 
                     Label {
-                        text: weather.locationName || "--"
+                        width: parent.width
+                        text: weather.locationName
                         font.pixelSize: 24
+                        wrapMode: Text.Wrap
                     }
 
                     Label {
-                        text: `Temperature: ${weather.temperature || "--"}`
+                        text: weather.temperature
+                        font.pixelSize: 20
                     }
 
                     Label {
-                        text: `Conditions: ${weather.weatherDescription || "--"}`
+                        text: weather.weatherDescription
+                        font.pixelSize: 20
                     }
 
                     Label {
@@ -81,7 +91,7 @@ ApplicationWindow {
             }
 
             Tile {
-                width: weatherTile.width
+                width: weatherTile.width * 2
                 height: weatherTile.height
             }
         }
