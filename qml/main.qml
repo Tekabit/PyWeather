@@ -120,7 +120,6 @@ ApplicationWindow {
                                 width: (dailyForecast.width
                                     - dailyForecast.spacing * (dailyForecastRepeater.count - 1))
                                     / dailyForecastRepeater.count
-                                height: 190
                                 padding: 6
                                 shadow: false
                                 color: Qt.alpha("grey", 0.5)
