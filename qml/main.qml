@@ -57,7 +57,7 @@ ApplicationWindow {
 
             Tile {
                 id: weatherTile
-                width: (parent.width - parent.spacing) / 3
+                width: (parent.width - parent.spacing) / 4
                 // Height of weather text plus margin
                 height: weatherInfo.height + 2 * 16
 
@@ -93,7 +93,7 @@ ApplicationWindow {
 
             Tile {
                 id: forecastPanel
-                width: weatherTile.width * 2
+                width: weatherTile.width * 3
 
                 Column {
                     id: forecastInfo
