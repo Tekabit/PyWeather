@@ -91,8 +91,87 @@ ApplicationWindow {
             }
 
             Tile {
+                id: forecastPanel
                 width: weatherTile.width * 2
-                height: weatherTile.height
+
+                Column {
+                    id: forecastInfo
+                    width: parent.width
+                    spacing: 12
+
+                    Label {
+                        text: "7-day forecast"
+                        font.pixelSize: 20
+                    }
+
+                    Row {
+                        id: dailyForecast
+                        spacing: 12
+                        width: parent.width
+
+                        Repeater {
+                            id: dailyForecastRepeater
+                            model: weather.forecast
+
+                            Tile {
+                                // 'modelData' holds the forecast data for each repeated item
+                                required property var modelData
+
+                                width: (dailyForecast.width
+                                    - dailyForecast.spacing * (dailyForecastRepeater.count - 1))
+                                    / dailyForecastRepeater.count
+                                height: 190
+                                padding: 6
+                                shadow: false
+                                color: Qt.alpha("grey", 0.5)
+
+                                Column {
+                                    width: parent.width
+                                    spacing: 4
+
+                                    Label {
+                                        width: parent.width
+                                        text: modelData.weekday
+                                        font.bold: true
+                                        horizontalAlignment: Text.AlignHCenter
+                                    }
+
+                                    Label {
+                                        width: parent.width
+                                        text: modelData.date
+                                        horizontalAlignment: Text.AlignHCenter
+                                    }
+
+                                    Label {
+                                        width: parent.width
+                                        text: `Min ${modelData.minimum}`
+                                        horizontalAlignment: Text.AlignHCenter
+                                    }
+
+                                    Label {
+                                        width: parent.width
+                                        text: `Max ${modelData.maximum}`
+                                        horizontalAlignment: Text.AlignHCenter
+                                    }
+
+                                    Label {
+                                        width: parent.width
+                                        text: modelData.precipitationProbability
+                                        wrapMode: Text.Wrap
+                                        horizontalAlignment: Text.AlignHCenter
+                                    }
+
+                                    Label {
+                                        width: parent.width
+                                        text: modelData.weatherDescription
+                                        wrapMode: Text.Wrap
+                                        horizontalAlignment: Text.AlignHCenter
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
