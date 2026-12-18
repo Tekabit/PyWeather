@@ -6,8 +6,8 @@ ApplicationWindow {
     visible: true
     width: 1000
     height: 600
-    // minimum window size = tile column size + 16px margin
-    minimumWidth: content.width + 2 * 16
+    // Keep an 800 px minimum content width with 16 px margins
+    minimumWidth: 800 + 2 * 16
     minimumHeight: content.height + 2 * 16
     title: "PyWeather"
 
@@ -23,7 +23,7 @@ ApplicationWindow {
     Column {
         id: content
         anchors.centerIn: parent
-        width: 800
+        width: parent.width - 2 * 16
         spacing: 16
 
         Tile {
