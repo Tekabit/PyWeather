@@ -92,11 +92,10 @@ ApplicationWindow {
             }
 
             Tile {
-                id: forecastPanel
+                id: forecastTile
                 width: weatherTile.width * 3
 
                 Column {
-                    id: forecastInfo
                     width: parent.width
                     spacing: 12
 
