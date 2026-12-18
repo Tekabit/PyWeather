@@ -100,7 +100,7 @@ ApplicationWindow {
                     spacing: 12
 
                     Label {
-                        text: "7-day forecast"
+                        text: "7-Day Forecast"
                         font.pixelSize: 20
                     }
 
@@ -144,7 +144,7 @@ ApplicationWindow {
 
                                     Label {
                                         width: parent.width
-                                        text: "Precipitation" + modelData.precipitationProbability
+                                        text: "Precipitation " + modelData.precipitationProbability
                                         wrapMode: Text.Wrap
                                         horizontalAlignment: Text.AlignHCenter
                                     }
