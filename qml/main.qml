@@ -154,6 +154,7 @@ ApplicationWindow {
                                         text: modelData.maximum + " / " + modelData.minimum
                                         horizontalAlignment: Text.AlignHCenter
                                         font.bold: true
+                                        font.pixelSize: 16
                                     }
                                 }
                             }

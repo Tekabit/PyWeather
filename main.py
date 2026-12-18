@@ -252,8 +252,8 @@ class WeatherProvider(QObject):
                     {
                         "weekday": forecast_date.strftime("%a"), # Convert date to a string with the abbreviated weekday, e.g. "Mon", "Tue", "Wed"
                         "date": forecast_date.strftime("%b %d"), # Abbreviated date, e.g. "Dec 18", "Jan 01", "Feb 16"
-                        "minimum": f'{minimum:g}°',
-                        "maximum": f'{maximum:g}°',
+                        "minimum": f'{minimum:.0f}°', # '.0f' rounds to nearest whole number
+                        "maximum": f'{maximum:.0f}°',
                         "precipitationProbability": f'{precipitation_probability:g}%',
                         "weatherDescription": weather_description,
                     }
