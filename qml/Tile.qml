@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
 
+// Reusable QML object for content tiles
 Pane {
     id: root
 
@@ -15,6 +16,7 @@ Pane {
         radius: root.radius
         color: root.tintColor
 
+        // Drop shadow
         layer.enabled: true
         layer.effect: MultiEffect {
             shadowEnabled: true
