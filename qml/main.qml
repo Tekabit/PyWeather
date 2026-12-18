@@ -127,33 +127,41 @@ ApplicationWindow {
 
                                 Column {
                                     width: parent.width
-                                    spacing: 10
 
                                     Label {
                                         width: parent.width
+                                        height: 36
                                         text: modelData.weekday + "\n" + modelData.date
                                         font.bold: true
                                         horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
                                     }
 
                                     Label {
                                         width: parent.width
+                                        height: 46
                                         text: modelData.weatherDescription
                                         wrapMode: Text.Wrap
                                         horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
                                     }
 
                                     Label {
                                         width: parent.width
+                                        height: 46
                                         text: "Precipitation " + modelData.precipitationProbability
                                         wrapMode: Text.Wrap
                                         horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
                                     }
 
                                     Label {
                                         width: parent.width
+                                        height: 36
                                         text: modelData.maximum + " / " + modelData.minimum
+                                        wrapMode: Text.Wrap
                                         horizontalAlignment: Text.AlignHCenter
+                                        verticalAlignment: Text.AlignVCenter
                                         font.bold: true
                                         font.pixelSize: 16
                                     }
