@@ -74,7 +74,7 @@ ApplicationWindow {
 
                     Label {
                         text: weather.temperature
-                        font.pixelSize: 20
+                        font.pixelSize: 24
                     }
 
                     Label {
