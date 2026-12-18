@@ -36,6 +36,7 @@ ApplicationWindow {
 
                 TextField {
                     id: locationInput
+                    anchors.verticalCenter: searchButton.verticalCenter
                     width: parent.width - searchButton.width - parent.spacing
                     placeholderText: "Enter a city or town"
                     onAccepted: weather.fetchWeather(text)
@@ -43,7 +44,6 @@ ApplicationWindow {
 
                 Button {
                     id: searchButton
-                    anchors.verticalCenter: locationInput.verticalCenter
                     text: "Search"
                     onClicked: weather.fetchWeather(locationInput.text)
                 }
