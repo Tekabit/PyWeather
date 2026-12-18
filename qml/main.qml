@@ -4,7 +4,7 @@ import QtQuick.Controls
 ApplicationWindow {
     // Windows are hidden by default
     visible: true
-    width: 1000
+    width: 1010
     height: 600
     // Keep an 800 px minimum content width with 16 px margins
     minimumWidth: 800 + 2 * 16
