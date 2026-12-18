@@ -7,7 +7,7 @@ Pane {
     id: root
 
     property real radius: 16
-    property color color: Qt.alpha("dimgrey", 0.9) // 20% transparent
+    property color color: Qt.alpha("dimgrey", 0.9) // 10% transparent
 
     padding: 16
 
