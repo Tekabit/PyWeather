@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Effects
 
 ApplicationWindow {
     // windows are hidden by default
@@ -14,22 +13,6 @@ ApplicationWindow {
         source: "../images/clouds_and_sky.jpg"
         fillMode: Image.PreserveAspectCrop
     }
-    // // blurred background image
-    // Image {
-    //     id: bg
-    //     anchors.fill: parent
-    //     source: "../images/clouds_and_sky.jpg"
-    //     fillMode: Image.PreserveAspectCrop
-    //     visible: false
-    // }
-    // MultiEffect {
-    //     anchors.fill: bg
-    //     source: bg
-    //     blurEnabled: true
-    //     blur: 1
-    //     blurMax: 20
-    //     autoPaddingEnabled: false
-    // }
 
     // makes all label text white
     palette.windowText: "white"
