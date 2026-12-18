@@ -54,6 +54,7 @@ ApplicationWindow {
         Row {
             width: parent.width
             spacing: 16
+            visible: weather.message == "Enter a location." ? false : true
 
             Tile {
                 id: weatherTile
