@@ -8,6 +8,7 @@ Pane {
 
     property real radius: 16
     property color color: Qt.alpha("dimgrey", 0.9) // 10% transparent
+    property bool shadow: true
 
     padding: 16
 
@@ -17,7 +18,7 @@ Pane {
         color: root.color
 
         // Drop shadow
-        layer.enabled: true
+        layer.enabled: root.shadow
         layer.effect: MultiEffect {
             shadowBlur: 1.0
             shadowEnabled: true
