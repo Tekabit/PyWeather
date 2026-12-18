@@ -39,7 +39,7 @@ ApplicationWindow {
                     id: locationInput
                     anchors.verticalCenter: searchButton.verticalCenter
                     width: parent.width - searchButton.width - parent.spacing
-                    placeholderText: "Enter a city or town"
+                    placeholderText: "Enter a location"
                     onAccepted: weather.fetchWeather(text)
                 }
 
