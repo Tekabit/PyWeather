@@ -8,6 +8,7 @@ ApplicationWindow {
     height: 600
     // Keep an 800 px minimum content width with 16 px margins
     minimumWidth: 800 + 2 * 16
+    // Content height plus margins
     minimumHeight: content.height + 2 * 16
     title: "PyWeather"
 
