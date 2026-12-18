@@ -6,20 +6,79 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 from PySide6.QtQml import QQmlApplicationEngine
 
+# Map of weather codes returned by Open-Meteo to descriptions
+WEATHER_CODE_DESCRIPTIONS = {
+    0: "Clear sky",
+    1: "Mainly clear",
+    2: "Partly cloudy",
+    3: "Overcast",
+    45: "Fog",
+    48: "Depositing rime fog",
+    51: "Light drizzle",
+    53: "Moderate drizzle",
+    55: "Dense drizzle",
+    56: "Light freezing drizzle",
+    57: "Dense freezing drizzle",
+    61: "Slight rain",
+    63: "Moderate rain",
+    65: "Heavy rain",
+    66: "Light freezing rain",
+    67: "Heavy freezing rain",
+    71: "Slight snow fall",
+    73: "Moderate snow fall",
+    75: "Heavy snow fall",
+    77: "Snow grains",
+    80: "Slight rain showers",
+    81: "Moderate rain showers",
+    82: "Violent rain showers",
+    85: "Slight snow showers",
+    86: "Heavy snow showers",
+    95: "Thunderstorm: slight or moderate",
+    96: "Thunderstorm with slight hail",
+    99: "Thunderstorm with heavy hail",
+}
+
+# List of weather variables to be requested
+WEATHER_VARIABLES = (
+    "temperature_2m",
+    "precipitation",
+    "weather_code",
+    "relative_humidity_2m",
+    "apparent_temperature",
+    "wind_speed_10m",
+    "wind_gusts_10m",
+)
 
 class WeatherProvider(QObject):
     # Create a signal to be emitted when the weather message changes
     messageChanged = Signal()
+    locationNameChanged = Signal()
+    weatherDetailsChanged = Signal()
 
     def __init__(self):
         super().__init__()
         self._message = "Enter a location to get current weather."
+        self._location_name = ""
+        self._temperature = ""
+        self._weather_description = ""
         self._network = QNetworkAccessManager(self)
 
     # Make 'message' a Qt Property of type string and specifies the signal that notifies other components when the property changes
     @Property(str, notify=messageChanged)
     def message(self):
         return self._message
+
+    @Property(str, notify=locationNameChanged)
+    def locationName(self):
+        return self._location_name
+
+    @Property(str, notify=weatherDetailsChanged)
+    def temperature(self):
+        return self._temperature
+
+    @Property(str, notify=weatherDetailsChanged)
+    def weatherDescription(self):
+        return self._weather_description
 
     def _set_message(self, message):
         # Only redraw if the message changed
@@ -83,33 +142,55 @@ class WeatherProvider(QObject):
         query = QUrlQuery()
         query.addQueryItem("latitude", str(location["latitude"]))
         query.addQueryItem("longitude", str(location["longitude"]))
-        # Request current temperature and precipitation
-        query.addQueryItem("current", "temperature_2m,precipitation")
+        query.addQueryItem("current", ",".join(WEATHER_VARIABLES))
         url = QUrl("https://api.open-meteo.com/v1/forecast")
         url.setQuery(query)
         # The lambda saves 'location' and passes it to '_on_weather_found' once the forecast data arrives
         self._get_json(url, lambda data: self._on_weather_found(data, location))
 
     def _on_weather_found(self, data, location):
-        current = data.get("current") or {} # returns '{}' if "current" is falsy
-        temperature = current.get("temperature_2m")
-        precipitation = current.get("precipitation")
-        if not isinstance(temperature, (int, float)) or not isinstance(
-            precipitation, (int, float)
-        ):
+        current_weather = data.get("current") or {} # returns '{}' if "current" is falsy
+        # Type-check all returned values
+        if any(not isinstance(current_weather.get(name), (int, float)) for name in WEATHER_VARIABLES):
             self._set_message("Weather data is unavailable for this location.")
             return
 
         loc_name = location.get("name", "Selected location")
         if location.get("country"):
-            loc_name = f"{loc_name}, {location["country"]}"
+            loc_name = f"{loc_name}, {location['country']}"
+        # Update displayed location name
+        if self._location_name != loc_name:
+            self._location_name = loc_name
+            self.locationNameChanged.emit()
+
         # Use the API-provided units so the displayed values match the response
         units = data.get("current_units") or {}
-        temperature_unit = units.get("temperature_2m", "°C")
-        precipitation_unit = units.get("precipitation", "mm")
-        self._set_message(
+        # Format values into clean strings with units
+        def f_value(name):
             # ':g', general format, removes trailing zeros
-            f"{loc_name}: {temperature:g} {temperature_unit}, precipitation {precipitation:g} {precipitation_unit}"
+            value = f"{current_weather[name]:g}"
+            unit = units.get(name)
+            return f"{value} {unit}" if unit else value
+
+        weather_code = int(current_weather["weather_code"])
+        temperature = f_value("temperature_2m")
+        description = WEATHER_CODE_DESCRIPTIONS.get(
+            weather_code, f"Unknown weather ({weather_code})"
+        )
+        if self._temperature != temperature or self._weather_description != description:
+            self._temperature = temperature
+            self._weather_description = description
+            self.weatherDetailsChanged.emit()
+
+        self._set_message(
+            "\n".join(
+                (
+                    f'Feels like: {f_value("apparent_temperature")}',
+                    f'Precipitation: {f_value("precipitation")}',
+                    f'Humidity: {f_value("relative_humidity_2m")}',
+                    f'Wind: {f_value("wind_speed_10m")} (Gusts {f_value("wind_gusts_10m")})'
+                )
+            )
         )
 
 
