@@ -7,7 +7,6 @@ Pane {
 
     property real radius: 16
     property color tintColor: Qt.alpha("grey", 0.8) // 20% transparent
-    property color borderColor: "#26ffffff"
 
     padding: 16
 
@@ -15,8 +14,6 @@ Pane {
         id: bgRect
         radius: root.radius
         color: root.tintColor
-        border.color: root.borderColor
-        border.width: 1
 
         layer.enabled: true
         layer.effect: MultiEffect {
