@@ -75,7 +75,7 @@ class WeatherProvider(QObject):
         self._forecast = []
         self._network = QNetworkAccessManager(self)
 
-    # Make 'message' a Qt Property of type string and specifies the signal that notifies other components when the property changes
+    # Declare methods to be exposed to QML as properties with signals to notify components when the value changes
     @Property(str, notify=messageChanged)
     def message(self):
         return self._message
