@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 
 ApplicationWindow {
-    // windows are hidden by default
+    // Windows are hidden by default
     visible: true
     width: 1000
     height: 600
@@ -12,13 +12,13 @@ ApplicationWindow {
     minimumHeight: content.height + 2 * 16
     title: "PyWeather"
 
-    // background image
+    // Background image
     background: Image {
         source: "../images/clouds_and_sky.jpg"
         fillMode: Image.PreserveAspectCrop
     }
 
-    // makes all label text white
+    // Makes all label text white
     palette.windowText: "white"
 
     Column {
