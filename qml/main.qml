@@ -126,37 +126,12 @@ ApplicationWindow {
 
                                 Column {
                                     width: parent.width
-                                    spacing: 4
+                                    spacing: 10
 
                                     Label {
                                         width: parent.width
-                                        text: modelData.weekday
+                                        text: modelData.weekday + "\n" + modelData.date
                                         font.bold: true
-                                        horizontalAlignment: Text.AlignHCenter
-                                    }
-
-                                    Label {
-                                        width: parent.width
-                                        text: modelData.date
-                                        horizontalAlignment: Text.AlignHCenter
-                                    }
-
-                                    Label {
-                                        width: parent.width
-                                        text: `Min ${modelData.minimum}`
-                                        horizontalAlignment: Text.AlignHCenter
-                                    }
-
-                                    Label {
-                                        width: parent.width
-                                        text: `Max ${modelData.maximum}`
-                                        horizontalAlignment: Text.AlignHCenter
-                                    }
-
-                                    Label {
-                                        width: parent.width
-                                        text: modelData.precipitationProbability
-                                        wrapMode: Text.Wrap
                                         horizontalAlignment: Text.AlignHCenter
                                     }
 
@@ -165,6 +140,20 @@ ApplicationWindow {
                                         text: modelData.weatherDescription
                                         wrapMode: Text.Wrap
                                         horizontalAlignment: Text.AlignHCenter
+                                    }
+
+                                    Label {
+                                        width: parent.width
+                                        text: "Precipitation" + modelData.precipitationProbability
+                                        wrapMode: Text.Wrap
+                                        horizontalAlignment: Text.AlignHCenter
+                                    }
+
+                                    Label {
+                                        width: parent.width
+                                        text: modelData.maximum + " / " + modelData.minimum
+                                        horizontalAlignment: Text.AlignHCenter
+                                        font.bold: true
                                     }
                                 }
                             }
